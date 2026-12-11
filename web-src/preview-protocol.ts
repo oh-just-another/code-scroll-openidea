@@ -11,7 +11,7 @@
 /** The workbench keeps overlays this far from the window's side edges (its `--space-4`). */
 export const OVERLAY_INSET = 16;
 /**
- * Where an editor panel sits when the window can't say (macOS: WKWebView gives frames no window position or size):
+ * Where an editor panel sits when the window can't say (WebKit: no usable window position or size in frames):
  * its right edge this far from the window's right edge, and the top of the overlay anchored top-right this far above
  * the panel's top, in the workbench's default layout. Measured in OpenIDEA 0.1.58; the right side of a split, a tool
  * window on the right or another density moves the card off by that much.
@@ -34,8 +34,8 @@ export interface PreviewMessage {
   show: boolean;
   /**
    * `exact`: the window's size and the panel's place in it are known (Chromium, WebView2). `layout`: they are not
-   * (WKWebView), and the card is placed by the workbench's default layout from the panel's width and the pointer's
-   * height in the panel.
+   * (WebKit: WKWebView, WebKitGTK), and the card is placed by the workbench's default layout from the panel's width
+   * and the pointer's height in the panel.
    */
   mode?: "exact" | "layout";
   panelWidth?: number;

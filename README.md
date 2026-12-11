@@ -139,9 +139,9 @@ OpenIDEA's plugin API doesn't let a plugin do these yet:
   evenly over its rows.
 - **The caret on the other side of a split editor**: a click moves the caret only in the window's active editor; on
   the other side it scrolls without moving the caret.
-- **Place the preview exactly on macOS**: there a plugin's page can't learn where it is in the window, so the preview
-  goes where the map sits in OpenIDEA's default layout. With a tool window open on the right, or on the left side of a
-  split editor, it can land off the map.
+- **Place the preview exactly on macOS and Linux**: there OpenIDEA runs on WebKit, where a plugin's page can't learn
+  where it is in the window, so the preview goes where the map sits in OpenIDEA's default layout. With a tool window
+  open on the right, or on the left side of a split editor, it can land off the map. On Windows it is placed exactly.
 
 Class and function labels come from the text of the file, not from the language's code model, so an unusual layout can
 hide a label or add a wrong one. Labels are looked for in the first megabyte of a file.

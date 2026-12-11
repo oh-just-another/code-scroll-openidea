@@ -157,9 +157,13 @@ test.describe("navigation", () => {
     await ide.page.mouse.move(x, y + 150, { steps: 10 });
     await ide.page.mouse.up();
     await expect.poll(() => scrollTop(ide)).toBeGreaterThan(1000);
-    const after = await ide.state(frame);
-    // The frame stayed under the pointer.
-    expect(Math.abs(after.frame!.top + after.frame!.height / 2 - (f.top + f.height / 2 + 150))).toBeLessThan(6);
+    // The frame stayed under the pointer, once the editor's scroll has reached the map (later on a slow machine).
+    await expect
+      .poll(async () => {
+        const after = (await ide.state(frame)).frame!;
+        return Math.abs(after.top + after.height / 2 - (f.top + f.height / 2 + 150));
+      })
+      .toBeLessThan(6);
   });
 
   test("a click jumps there and asks for the caret on the clicked line", async ({ ide }) => {
@@ -170,11 +174,14 @@ test.describe("navigation", () => {
     await expect.poll(() => scrollTop(ide)).toBeGreaterThan(0);
     const caret = (await ide.sent()).find((s) => s.message.type === "caret");
     expect(caret?.message.path).toBe(PATH);
-    const state = await ide.state(frame);
     const line = caret!.message.line as number;
-    // The clicked line is in the editor's view after the jump, near its middle.
-    expect(line).toBeGreaterThanOrEqual(Math.floor(state.viewport!.firstLine));
-    expect(line).toBeLessThanOrEqual(Math.ceil(state.viewport!.lastLine));
+    // The clicked line is in the editor's view after the jump, once the scroll has reached the map.
+    await expect
+      .poll(async () => {
+        const v = (await ide.state(frame)).viewport!;
+        return line >= Math.floor(v.firstLine) && line <= Math.ceil(v.lastLine);
+      })
+      .toBe(true);
   });
 
   test("the wheel over the map scrolls the editor", async ({ ide }) => {
@@ -222,13 +229,10 @@ test.describe("preview", () => {
     const focusBox = (await card.locator(".row.focus").boundingBox())!;
     const cardRight = cardBox.x + cardBox.width;
     test.info().annotations.push({ type: "preview", description: JSON.stringify({ frameBox, cardBox, focusBox, panel: box, pointerY: y }) });
+    // Chromium places the card from screen coordinates, WebKit by the workbench's layout; both land beside the map
+    // with the focus line at the pointer.
     expect(Math.abs(cardRight - box.x)).toBeLessThan(24);
-    // The height comes from the pointer's screen position against the window's. Playwright's WebKit window has a
-    // title bar its outerHeight leaves out, so there the card lands that much lower; the desktop app's content fills
-    // its window. The offset is reported, and checked only where the window has no such chrome.
-    const offset = focusBox.y + focusBox.height / 2 - y;
-    test.info().annotations.push({ type: "preview vertical offset", description: offset.toFixed(1) });
-    if (test.info().project.name !== "webkit") expect(Math.abs(offset)).toBeLessThan(24);
+    expect(Math.abs(focusBox.y + focusBox.height / 2 - y)).toBeLessThan(24);
     await ide.page.mouse.move(box.x - 300, y);
     await expect(card).toBeHidden();
   });

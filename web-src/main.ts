@@ -871,6 +871,8 @@ function placeCaret(x: number, y: number, frameTop: number, extend: boolean): vo
 // ---------------------------------------------------------------------------------------------------------------
 // The code preview
 
+const webKit = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\//.test(navigator.userAgent);
+
 /** Characters of a line the preview sends: the card is at most 760 pixels wide. */
 const PREVIEW_COLUMNS = 240;
 let previewTimer: ReturnType<typeof setTimeout> | 0 = 0;
@@ -911,8 +913,10 @@ function sendPreview(): void {
     if (packed) for (let k = 0; k + 2 < packed.length && packed[k]! < text.length; k += 3) spans.push(packed[k]!, Math.min(text.length, packed[k + 1]!), packed[k + 2]!);
     lines.push({ line: i, text, spans });
   }
-  // Frames in WKWebView (macOS) know neither the window's size nor its place: then the card goes by the layout.
-  const exact = window.outerWidth > 0 && window.outerHeight > 0;
+  // Only Chromium (WebView2 on Windows) puts the frame's screen coordinates and the window's together reliably.
+  // WebKit doesn't: WKWebView on macOS gives frames no window position or size, and WebKitGTK on Linux and
+  // Playwright's WebKit are off by their window's chrome. There the card goes by the workbench's layout.
+  const exact = !webKit && window.outerWidth > 0 && window.outerHeight > 0;
   const message: PreviewMessage = {
     type: "preview",
     show: true,
