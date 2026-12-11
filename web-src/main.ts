@@ -653,8 +653,12 @@ function paintQuickHide(width: number): void {
 // ---------------------------------------------------------------------------------------------------------------
 // The editor's events
 
+/** A change of the text that arrived while a file was loading: newer than what the load returns, it wins. */
+let changedWhileLoading: { version: number; text: string } | null = null;
+
 async function retarget(next: EditorTarget | null): Promise<void> {
   const gen = ++generation;
+  changedWhileLoading = null;
   hidePreview();
   target = null;
   viewport = null;
@@ -687,8 +691,13 @@ async function retarget(next: EditorTarget | null): Promise<void> {
     ]);
     if (gen !== generation) return;
     target = next;
-    index = new LineIndex(doc.text);
-    docVersion = doc.version;
+    // The text may have changed between the request and now; its change event came before there was a target.
+    // Set by the change handler during the await, which the compiler can't see.
+    const pending = changedWhileLoading as { version: number; text: string } | null;
+    const latest = pending && pending.version > doc.version ? pending : doc;
+    changedWhileLoading = null;
+    index = new LineIndex(latest.text);
+    docVersion = latest.version;
     highlights.reset(index.count);
     viewport = vp;
     problems = p;
@@ -721,7 +730,11 @@ function attach(): void {
     void retarget(next);
   });
   editor.document.onChange((state) => {
-    if (!target) return;
+    if (!target) {
+      // A file is still loading: keep the change for when it has.
+      changedWhileLoading = state;
+      return;
+    }
     const next = new LineIndex(state.text);
     const edit = lineEdit(index, next);
     if (edit) highlights.applyEdit(edit, next.count);
