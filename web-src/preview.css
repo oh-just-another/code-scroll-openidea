@@ -1,0 +1,50 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  /* Only the card is drawn: the rest of the overlay stays see-through. */
+  background: transparent;
+}
+
+#card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 4px 0;
+  border: 1px solid var(--openidea-border, #555);
+  border-radius: 6px;
+  background: var(--openidea-bg, #1e1f22);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
+  color: var(--openidea-fg, #bcbec4);
+  font: 12px/17px var(--openidea-font-mono, ui-monospace, Menlo, monospace);
+  tab-size: var(--tab-size, 4);
+}
+
+#card[hidden] {
+  display: none;
+}
+
+.row {
+  display: flex;
+  height: 17px;
+  white-space: pre;
+}
+
+.row.focus {
+  background: var(--openidea-bg-hover, rgb(255 255 255 / 6%));
+}
+
+.number {
+  flex: none;
+  padding: 0 10px 0 8px;
+  color: var(--openidea-fg-muted, #6f737a);
+  text-align: right;
+}
+
+.code {
+  overflow: hidden;
+  text-overflow: clip;
+}

@@ -1,0 +1,88 @@
+id = "oh-just-another.code-scroll"
+name = "Code Scroll"
+version = "0.1.0"
+description = "A fast code minimap beside the editor: syntax colours, a draggable viewport frame, problems, VCS changes, selection occurrences, and labels for TODO comments, regions, declarations and Markdown headings."
+authors = ["Oh, just another! <rustam@n69.in>"]
+homepage = "https://github.com/oh-just-another/code-scroll-openidea"
+license = "MIT"
+change-notes = "0.1.0 — First release."
+categories = ["tools"]
+icon = "icon.svg"
+icon-dark = "icon_dark.svg"
+engines.openidea = "^1.21"
+wasm = "dist/plugin.wasm"
+# The code only sets the panel's width and visibility and hands the settings to the page; the page asks for them
+# when it loads, which activates the code. Starting early lets a hidden or resized map take effect at once.
+activation = ["on-startup-finished"]
+
+[capabilities]
+# The minimap page reads the text, colours, problems, folds, selections and VCS changes of the files the editors show;
+# the code hears when the settings change, to apply them at once.
+required = ["editor.read", "events"]
+
+[capabilities.reasons]
+"editor.read" = "The minimap draws the text of the file each editor shows in its syntax colours, and marks its problems, VCS changes, folds and selections. Nothing leaves the IDE: the plugin has no network or process access."
+"events" = "Applies changes made on the settings page to every open minimap at once."
+
+[contributes.settings]
+schema = "settings.schema.json"
+
+[[contributes.commands]]
+id = "toggle"
+title = "Code Scroll: Show or Hide Minimap"
+category = "Code Scroll"
+
+[[contributes.commands]]
+id = "settings"
+title = "Code Scroll: Settings"
+category = "Code Scroll"
+
+# The code preview shown beside the map while the pointer rests on it. A sandboxed panel cannot draw outside its strip,
+# so the preview is an overlay: transparent, letting every click through, anchored at the window's right middle,
+# where its own position follows from the window's size. The panel works out where the card goes.
+[[contributes.overlays]]
+id = "preview"
+web = "web/preview.html"
+width = 800
+height = 800
+anchor = "middle-right"
+interactive = false
+when = "plugin.oh-just-another.code-scroll.visible != false && plugin.oh-just-another.code-scroll.preview != false"
+
+# One panel per width: the manifest fixes a panel's width, so the Width setting picks one of them through the
+# `width` context key the code sets. The 110 px panel is also shown while the key is unset (before the code runs).
+[[contributes.editorPanels]]
+id = "map-60"
+web = "web/index.html"
+width = 60
+when = "plugin.oh-just-another.code-scroll.visible != false && plugin.oh-just-another.code-scroll.width == 60"
+
+[[contributes.editorPanels]]
+id = "map-80"
+web = "web/index.html"
+width = 80
+when = "plugin.oh-just-another.code-scroll.visible != false && plugin.oh-just-another.code-scroll.width == 80"
+
+[[contributes.editorPanels]]
+id = "map"
+web = "web/index.html"
+width = 110
+when = "plugin.oh-just-another.code-scroll.visible != false && plugin.oh-just-another.code-scroll.width != 60 && plugin.oh-just-another.code-scroll.width != 80 && plugin.oh-just-another.code-scroll.width != 140 && plugin.oh-just-another.code-scroll.width != 180 && plugin.oh-just-another.code-scroll.width != 220"
+
+[[contributes.editorPanels]]
+id = "map-140"
+web = "web/index.html"
+width = 140
+when = "plugin.oh-just-another.code-scroll.visible != false && plugin.oh-just-another.code-scroll.width == 140"
+
+[[contributes.editorPanels]]
+id = "map-180"
+web = "web/index.html"
+width = 180
+when = "plugin.oh-just-another.code-scroll.visible != false && plugin.oh-just-another.code-scroll.width == 180"
+
+[[contributes.editorPanels]]
+id = "map-220"
+web = "web/index.html"
+width = 220
+when = "plugin.oh-just-another.code-scroll.visible != false && plugin.oh-just-another.code-scroll.width == 220"

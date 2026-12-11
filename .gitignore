@@ -1,0 +1,14 @@
+# Built: tools/build-web.ts and tools/build-wasm.sh write them, packaging needs them.
+web/
+build/
+dist/
+target/
+node_modules/
+# The SDK tools/fetch-sdk.sh downloads.
+.sdk/
+# Signing keys and packages never go into the repository.
+*.key
+*.oiplugin
+.DS_Store
+# OpenIDEA's project state, created when the folder is opened in it.
+.openidea/

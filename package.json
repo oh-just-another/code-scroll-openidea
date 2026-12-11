@@ -1,0 +1,23 @@
+{
+  "name": "code-scroll-openidea",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build:web": "bun tools/build-web.ts",
+    "build:wasm": "sh tools/build-wasm.sh",
+    "build": "bun run build:web && bun run build:wasm",
+    "test": "bun test web-src && cargo test --quiet",
+    "typecheck": "tsc --noEmit",
+    "bench": "bun tools/bench.ts",
+    "e2e": "bun tools/e2e.ts",
+    "check": "bun tools/check.ts",
+    "verify": "bun run build && bun run typecheck && bun run test && bun run check && bun run e2e",
+    "e2e:desktop": "bun tools/desktop-e2e.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/bun": "1.3.4",
+    "typescript": "5.9.3"
+  }
+}

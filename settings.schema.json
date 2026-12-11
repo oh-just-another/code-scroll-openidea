@@ -1,0 +1,488 @@
+{
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Show the minimap",
+      "description": "Shows the minimap beside every text editor. Code Scroll: Show or Hide Minimap toggles it for the session.",
+      "group": "Map",
+      "default": true
+    },
+    "width": {
+      "type": "string",
+      "title": "Width",
+      "description": "Width of the minimap in pixels.",
+      "group": "Map",
+      "presentation": "segmented",
+      "enum": [
+        "60",
+        "80",
+        "110",
+        "140",
+        "180",
+        "220"
+      ],
+      "enumOptions": [
+        {
+          "value": "60",
+          "label": "60"
+        },
+        {
+          "value": "80",
+          "label": "80"
+        },
+        {
+          "value": "110",
+          "label": "110"
+        },
+        {
+          "value": "140",
+          "label": "140"
+        },
+        {
+          "value": "180",
+          "label": "180"
+        },
+        {
+          "value": "220",
+          "label": "220"
+        }
+      ],
+      "default": "110"
+    },
+    "scaleMode": {
+      "type": "string",
+      "title": "Scale",
+      "description": "How tall the map draws a line, and whether a long file is compressed to fit.",
+      "group": "Map",
+      "presentation": "radio",
+      "enum": [
+        "proportional",
+        "fit",
+        "fill"
+      ],
+      "enumOptions": [
+        {
+          "value": "proportional",
+          "label": "Lines at a fixed height",
+          "description": "Each line takes Line height pixels; a long file scrolls with the editor."
+        },
+        {
+          "value": "fit",
+          "label": "Fit long files",
+          "description": "A file taller than the minimap is compressed to fit it; short files keep Line height."
+        },
+        {
+          "value": "fill",
+          "label": "Fit and fill",
+          "description": "Every file fills the minimap's height, short ones stretched."
+        }
+      ],
+      "default": "proportional"
+    },
+    "pixelsPerLine": {
+      "type": "integer",
+      "title": "Line height",
+      "description": "Pixels per line of code.",
+      "group": "Map",
+      "presentation": "slider",
+      "minimum": 1,
+      "maximum": 8,
+      "step": 1,
+      "default": 3
+    },
+    "visualRows": {
+      "type": "boolean",
+      "title": "Follow folding and soft wrap",
+      "description": "Folded code takes no room and a wrapped line takes as many rows as in the editor. Off: every line takes one row.",
+      "group": "Map",
+      "default": true
+    },
+    "renderStyle": {
+      "type": "string",
+      "title": "Text style",
+      "group": "Map",
+      "presentation": "segmented",
+      "enum": [
+        "clean",
+        "accurate"
+      ],
+      "enumOptions": [
+        {
+          "value": "clean",
+          "label": "Clean",
+          "description": "Even strokes with a gap between lines."
+        },
+        {
+          "value": "accurate",
+          "label": "Accurate",
+          "description": "Strokes follow the shape of the letters: capitals, ascenders and descenders read differently."
+        }
+      ],
+      "default": "clean"
+    },
+    "syntaxColors": {
+      "type": "boolean",
+      "title": "Syntax colours",
+      "description": "Colours the text as the editor does. Off: all text in the editor's text colour.",
+      "group": "Map",
+      "default": true
+    },
+    "textIntensity": {
+      "type": "integer",
+      "title": "Text strength",
+      "description": "How strongly the text stands out from the background, in percent.",
+      "group": "Map",
+      "presentation": "slider",
+      "minimum": 20,
+      "maximum": 100,
+      "step": 5,
+      "default": 70
+    },
+    "maxLines": {
+      "type": "integer",
+      "title": "Text up to (lines)",
+      "description": "Longer files get a minimap without text: the frame, problems and changes only.",
+      "group": "Map",
+      "minimum": 1000,
+      "maximum": 5000000,
+      "default": 1000000
+    },
+    "excludedExtensions": {
+      "type": "string",
+      "title": "No text for extensions",
+      "description": "Comma-separated file extensions whose minimap shows no text, such as ipynb, min.js.",
+      "group": "Map",
+      "default": "ipynb"
+    },
+    "clickTiming": {
+      "type": "string",
+      "title": "Click on the map",
+      "group": "Navigation",
+      "presentation": "radio",
+      "enum": [
+        "down",
+        "up",
+        "none"
+      ],
+      "enumOptions": [
+        {
+          "value": "down",
+          "label": "Jumps on press",
+          "description": "The frame lands under the pointer; keep the button down to drag it on."
+        },
+        {
+          "value": "up",
+          "label": "Jumps on release"
+        },
+        {
+          "value": "none",
+          "label": "Does nothing",
+          "description": "Only dragging the frame and the wheel scroll the editor."
+        }
+      ],
+      "default": "down"
+    },
+    "moveCaret": {
+      "type": "boolean",
+      "title": "Click moves the caret",
+      "description": "Places the caret on the clicked line, like a click in the editor. Shift-click selects up to it.",
+      "group": "Navigation",
+      "default": true
+    },
+    "caretAtPointerColumn": {
+      "type": "boolean",
+      "title": "Caret at the pointer's column",
+      "description": "Puts the caret at the column under the pointer instead of the start of the line.",
+      "group": "Navigation",
+      "when": {
+        "key": "moveCaret",
+        "equals": true
+      },
+      "default": false
+    },
+    "showQuickHide": {
+      "type": "boolean",
+      "title": "Hide button",
+      "description": "Shows a button in the minimap's corner while the pointer is over it.",
+      "group": "Navigation",
+      "default": true
+    },
+    "showPreview": {
+      "type": "boolean",
+      "title": "Code preview on hover",
+      "description": "Shows the code under the pointer beside the minimap while the pointer rests on it.",
+      "group": "Preview",
+      "default": true
+    },
+    "previewLines": {
+      "type": "integer",
+      "title": "Preview lines",
+      "description": "Lines of code the preview shows.",
+      "group": "Preview",
+      "presentation": "slider",
+      "minimum": 5,
+      "maximum": 41,
+      "step": 2,
+      "when": {
+        "key": "showPreview",
+        "equals": true
+      },
+      "default": 15
+    },
+    "previewWidth": {
+      "type": "integer",
+      "title": "Preview width",
+      "description": "In pixels.",
+      "group": "Preview",
+      "presentation": "slider",
+      "minimum": 240,
+      "maximum": 760,
+      "step": 20,
+      "when": {
+        "key": "showPreview",
+        "equals": true
+      },
+      "default": 520
+    },
+    "hoverDelayMs": {
+      "type": "integer",
+      "title": "Preview delay",
+      "description": "Milliseconds the pointer rests before the preview shows.",
+      "group": "Preview",
+      "presentation": "slider",
+      "minimum": 0,
+      "maximum": 2000,
+      "step": 50,
+      "when": {
+        "key": "showPreview",
+        "equals": true
+      },
+      "default": 250
+    },
+    "showErrors": {
+      "type": "boolean",
+      "title": "Errors",
+      "description": "Marks errors at the right edge.",
+      "group": "Marks",
+      "default": true
+    },
+    "showWarnings": {
+      "type": "boolean",
+      "title": "Warnings",
+      "description": "Marks warnings at the right edge.",
+      "group": "Marks",
+      "default": true
+    },
+    "showWeakWarnings": {
+      "type": "boolean",
+      "title": "Weak warnings",
+      "description": "Marks weak warnings at the right edge.",
+      "group": "Marks",
+      "default": false
+    },
+    "fullLineDiagnostics": {
+      "type": "boolean",
+      "title": "Problems across the whole line",
+      "description": "Tints the lines with problems instead of marking the right edge.",
+      "group": "Marks",
+      "default": false
+    },
+    "showVcs": {
+      "type": "boolean",
+      "title": "VCS changes",
+      "description": "Marks added, modified and deleted lines at the left edge.",
+      "group": "Marks",
+      "default": true
+    },
+    "showSelection": {
+      "type": "boolean",
+      "title": "Selection and caret line",
+      "description": "Marks the selected lines and the caret's line.",
+      "group": "Marks",
+      "default": true
+    },
+    "showSelectionOccurrences": {
+      "type": "boolean",
+      "title": "Occurrences of the selected text",
+      "description": "Tints every line that holds the selected text (2 to 200 characters on one line).",
+      "group": "Marks",
+      "default": true
+    },
+    "showMarkers": {
+      "type": "boolean",
+      "title": "Comment markers",
+      "description": "Labels comments with the words below and Markdown headings.",
+      "group": "Labels",
+      "default": true
+    },
+    "markerWords": {
+      "type": "string",
+      "title": "Marker words",
+      "description": "Comma-separated. A word in capitals matches only in capitals; region and MARK count only at the start of a comment.",
+      "group": "Labels",
+      "default": "TODO,FIXME,MARK,region"
+    },
+    "markerRegex": {
+      "type": "string",
+      "title": "Marker pattern",
+      "description": "An extra regular expression for comment labels: literals, classes and one quantifier, no groups.",
+      "group": "Labels",
+      "default": ""
+    },
+    "showMethods": {
+      "type": "boolean",
+      "title": "Declarations",
+      "description": "Labels classes, structs, interfaces and enums, and the functions the filters below select.",
+      "group": "Labels",
+      "default": true
+    },
+    "methodNames": {
+      "type": "string",
+      "title": "Functions by name",
+      "description": "Comma-separated globs such as handle*, *Test. Empty: no functions are labelled.",
+      "group": "Labels",
+      "default": ""
+    },
+    "methodAnnotations": {
+      "type": "string",
+      "title": "Functions by annotation",
+      "description": "Comma-separated globs such as Test, GetMapping. Only functions with a matching annotation are labelled.",
+      "group": "Labels",
+      "default": ""
+    },
+    "labelFontSize": {
+      "type": "integer",
+      "title": "Label size",
+      "description": "Size of the labels on the map.",
+      "group": "Labels",
+      "presentation": "slider",
+      "minimum": 6,
+      "maximum": 20,
+      "step": 1,
+      "default": 10
+    },
+    "customColors": {
+      "type": "boolean",
+      "title": "Custom colours",
+      "description": "Off: the colours follow the IDE theme.",
+      "group": "Colours",
+      "default": false
+    },
+    "viewportColor": {
+      "type": "string",
+      "title": "Visible area",
+      "description": "Fill of the frame that shows the visible part of the file.",
+      "group": "Colours",
+      "presentation": "color",
+      "when": {
+        "key": "customColors",
+        "equals": true
+      },
+      "default": "#4e8cff"
+    },
+    "viewportBorderColor": {
+      "type": "string",
+      "title": "Visible area border",
+      "description": "Color of the frame's border.",
+      "group": "Colours",
+      "presentation": "color",
+      "when": {
+        "key": "customColors",
+        "equals": true
+      },
+      "default": "#4e8cff"
+    },
+    "selectionColor": {
+      "type": "string",
+      "title": "Selection",
+      "description": "Marks of selected lines and of occurrences of the selection.",
+      "group": "Colours",
+      "presentation": "color",
+      "when": {
+        "key": "customColors",
+        "equals": true
+      },
+      "default": "#4e8cff"
+    },
+    "caretLineColor": {
+      "type": "string",
+      "title": "Caret line",
+      "description": "Mark of the caret's line.",
+      "group": "Colours",
+      "presentation": "color",
+      "when": {
+        "key": "customColors",
+        "equals": true
+      },
+      "default": "#8c8c8c"
+    },
+    "markerLabelColor": {
+      "type": "string",
+      "title": "Marker labels",
+      "description": "Color of TODO, region and other comment labels.",
+      "group": "Colours",
+      "presentation": "color",
+      "when": {
+        "key": "customColors",
+        "equals": true
+      },
+      "default": "#d9a343"
+    },
+    "declarationLabelColor": {
+      "type": "string",
+      "title": "Declaration labels",
+      "description": "Color of class and function labels.",
+      "group": "Colours",
+      "presentation": "color",
+      "when": {
+        "key": "customColors",
+        "equals": true
+      },
+      "default": "#8c8c8c"
+    },
+    "viewportOpacity": {
+      "type": "integer",
+      "title": "Visible area opacity",
+      "description": "In percent.",
+      "group": "Colours",
+      "presentation": "slider",
+      "minimum": 0,
+      "maximum": 100,
+      "step": 1,
+      "default": 15
+    },
+    "viewportBorderOpacity": {
+      "type": "integer",
+      "title": "Border opacity",
+      "description": "In percent.",
+      "group": "Colours",
+      "presentation": "slider",
+      "minimum": 0,
+      "maximum": 100,
+      "step": 1,
+      "default": 45
+    },
+    "viewportBorderWidth": {
+      "type": "integer",
+      "title": "Border width",
+      "description": "In pixels; 0 draws no border.",
+      "group": "Colours",
+      "presentation": "slider",
+      "minimum": 0,
+      "maximum": 8,
+      "step": 1,
+      "default": 0
+    },
+    "debounceMs": {
+      "type": "integer",
+      "title": "Redraw delay after typing",
+      "description": "Milliseconds after the last edit before the text is drawn again.",
+      "group": "Performance",
+      "presentation": "slider",
+      "minimum": 50,
+      "maximum": 2000,
+      "step": 10,
+      "default": 120
+    }
+  }
+}
