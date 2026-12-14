@@ -16,10 +16,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The oldest release engines.openidea admits, and OpenIDEA's main branch.
-        openidea: [v0.1.58, main]
+        # The oldest release engines.openidea admits, the newest release (the one the plugin registry checks
+        # against), and OpenIDEA's main branch.
+        openidea: [v0.1.58, latest, main]
     steps:
       - uses: actions/checkout@v4
+
+      - name: OpenIDEA ref
+        run: |
+          ref="${{ matrix.openidea }}"
+          if [ "$ref" = "latest" ]; then ref=$(gh release view --repo l0ng-ai/openidea --json tagName --jq .tagName); fi
+          echo "OPENIDEA_REF=$ref" >> "$GITHUB_ENV"
+          echo "OpenIDEA $ref"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -46,9 +56,9 @@ jobs:
 
       - name: openidea-plugin check
         run: |
-          # The CLI of the newest release, which checks against that release's plugin API.
-          tag=$(gh release view --repo l0ng-ai/openidea --json tagName --jq .tagName)
-          if [ "${{ matrix.openidea }}" != "main" ]; then tag="${{ matrix.openidea }}"; fi
+          # The CLI of that release; for main, of the newest release.
+          tag="$OPENIDEA_REF"
+          if [ "$tag" = "main" ]; then tag=$(gh release view --repo l0ng-ai/openidea --json tagName --jq .tagName); fi
           gh release download "$tag" --repo l0ng-ai/openidea --pattern 'openidea-plugin-linux-x86_64.gz' --dir "$RUNNER_TEMP"
           gunzip "$RUNNER_TEMP/openidea-plugin-linux-x86_64.gz"
           chmod +x "$RUNNER_TEMP/openidea-plugin-linux-x86_64"
@@ -58,7 +68,7 @@ jobs:
 
       - name: OpenIDEA checkout
         run: |
-          git clone --depth 1 --branch "${{ matrix.openidea }}" https://github.com/l0ng-ai/openidea.git "$RUNNER_TEMP/openidea"
+          git clone --depth 1 --branch "$OPENIDEA_REF" https://github.com/l0ng-ai/openidea.git "$RUNNER_TEMP/openidea"
           # The pnpm OpenIDEA's mise.toml pins.
           npm install -g pnpm@$(sed -n 's/^"npm:pnpm" = "\(.*\)"/\1/p' "$RUNNER_TEMP/openidea/mise.toml")
           pnpm --dir "$RUNNER_TEMP/openidea" install --frozen-lockfile

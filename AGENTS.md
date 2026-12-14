@@ -89,7 +89,8 @@ do. The code itself is covered by `cargo test`.
 
 The tests need an OpenIDEA checkout with its frontend dependencies: `OPENIDEA_DIR` (default
 `../examples/openidea`), or `OPENIDEA_REF` to clone a tag or branch there. CI runs them against the oldest release
-`engines.openidea` admits and against OpenIDEA's `main`, every week as well.
+`engines.openidea` admits, the newest release (the plugin registry checks plugins against it) and OpenIDEA's
+`main`, every week as well.
 
 ### Tests in the desktop app
 
