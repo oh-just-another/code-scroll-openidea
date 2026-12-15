@@ -172,4 +172,5 @@ branch. `bun tools/screenshots.ts` retakes the pictures above in a development b
 
 ## License
 
-Code Scroll is released under the [MIT License](LICENSE).
+Code Scroll is released under the [MIT License](LICENSE). The plugin links the OpenIDEA plugin SDK, licensed under
+the Apache License 2.0; [NOTICE](NOTICE) lists the third-party code in the package and their licenses.
