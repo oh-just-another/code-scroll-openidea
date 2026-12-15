@@ -10,6 +10,7 @@
 <p><b>Oh, just another code minimap for OpenIDEA.</b></p>
 
 <p>
+  <a href="https://github.com/oh-just-another/code-scroll-openidea/releases/latest"><img src="https://img.shields.io/github/v/release/oh-just-another/code-scroll-openidea?label=version" alt="Version"></a>
   <a href="https://github.com/oh-just-another/code-scroll-openidea/actions/workflows/verify.yml"><img src="https://github.com/oh-just-another/code-scroll-openidea/actions/workflows/verify.yml/badge.svg" alt="Verify Plugin"></a>
   <img src="https://img.shields.io/badge/OpenIDEA-0.1.58%2B-4E8CFF" alt="OpenIDEA 0.1.58+">
   <img src="https://img.shields.io/badge/plugin%20API-1.21%2B-4E8CFF" alt="Plugin API 1.21+">
@@ -42,9 +43,12 @@ OpenIDEA's plugin API.
 
 ## Installation
 
-Open **Settings › Plugins › Available**, search for **Code Scroll** and click **Install**. You can also download the
-`.oiplugin` package from [Releases](https://github.com/oh-just-another/code-scroll-openidea/releases) and install it
-with **Settings › Plugins › Install Plugin from Package File…**.
+Open **Settings › Plugins › Marketplace**, search for **Code Scroll** and click **Install**. The plugin is listed in
+[OpenIDEA's plugin registry](https://github.com/l0ng-ai/openidea-plugins), so OpenIDEA offers its updates as they come.
+
+To install a package yourself, download the `.oiplugin` file from
+[Releases](https://github.com/oh-just-another/code-scroll-openidea/releases), open **Settings › Plugins**, click the
+gear icon and choose **Install Plugin from Package File…**.
 
 On install, OpenIDEA asks you to allow two low-risk capabilities:
 
@@ -52,7 +56,8 @@ On install, OpenIDEA asks you to allow two low-risk capabilities:
   editors show, to draw them.
 - **events**: Code Scroll hears when its settings change, so open minimaps apply them at once.
 
-Code Scroll has no network, process or file system access, and nothing leaves the IDE.
+Code Scroll is free and open source under the MIT license. It has no network, process or file system access, collects
+no data and never goes online.
 
 ## Using the Minimap
 
@@ -156,8 +161,8 @@ bun run build
 ```
 
 The page goes to `web/` and the plugin's code to `dist/plugin.wasm`; the folder is then an OpenIDEA plugin. To try
-it, link the folder to your OpenIDEA once with `bun tools/link.ts`, then use **Settings › Plugins › Reload** after each
-build. An editor that is already open keeps its map until you reopen the project window.
+it, link the folder to your OpenIDEA once with `bun tools/link.ts`, then click **Reload from disk** on Code Scroll's page
+in **Settings › Plugins › Installed** after each build. An editor that is already open keeps its map until you reopen the project window.
 
 ```sh
 bun run test         # unit tests of the page and of the plugin's code
@@ -174,3 +179,6 @@ branch. `bun tools/screenshots.ts` retakes the pictures above in a development b
 
 Code Scroll is released under the [MIT License](LICENSE). The plugin links the OpenIDEA plugin SDK, licensed under
 the Apache License 2.0; [NOTICE](NOTICE) lists the third-party code in the package and their licenses.
+
+Bug reports go to [GitHub issues](https://github.com/oh-just-another/code-scroll-openidea/issues) or
+[rustam@n69.in](mailto:rustam@n69.in), which is to say, straight to the entire staff.
