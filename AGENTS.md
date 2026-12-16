@@ -52,7 +52,7 @@ import functions an older IDE lacks.
 | `tools/` | Build, check, link and benchmark scripts, the desktop test driver and its bridge client (`desktop/`), `screenshots.ts` for the README's pictures, and `fetch-sdk.sh`. |
 | `docs/` | The README's logo and screenshots, and drafts of proposals for OpenIDEA's plugin API. |
 | `settings.schema.json` | The settings page. Its keys must match `SETTINGS` in `src/lib.rs` (a test checks). |
-| `locales/*.json` | Simplified Chinese, Russian and Turkish for the manifest and the settings page, keyed by the exact English text: change them together (a test checks). The page's own text is in `web-src/i18n.ts`. |
+| `locales/*.json` | The manifest and the settings page in every language of OpenIDEA's interface (`zh-CN`, `zh-TW`, `ko`, `fr`, `pl`, `pt-BR`, `es`, `tr`, `ru`), keyed by the exact English text: change them together (a test checks). The page's own text is in `web-src/i18n.ts`. |
 
 ## Platform facts that shaped the code
 

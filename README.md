@@ -83,8 +83,8 @@ editor, so the frame covers exactly what you see. In Markdown files the map labe
 ## Settings
 
 All settings are in **Settings › Plugins › Code Scroll**. Every option has a short explanation under it, the settings
-search finds them by name, and changes apply at once. When the IDE's language is Simplified Chinese, Russian or
-Turkish, the settings, actions and the map's menu are in that language too.
+search finds them by name, and changes apply at once. The settings, actions and the map's menu follow the IDE's
+language, in every language of OpenIDEA's interface.
 
 | Setting | Default | What it does |
 |---|---|---|

@@ -109,5 +109,5 @@
   "In pixels; 0 draws no border.": "В пикселях; при 0 обводки нет.",
   "Redraw delay after typing": "Задержка перерисовки после ввода",
   "Milliseconds after the last edit before the text is drawn again.": "Сколько миллисекунд после последней правки ждать, прежде чем заново нарисовать текст.",
-  "0.1.2 — Simplified Chinese, Russian and Turkish: the description, settings, actions and the map's menu follow the IDE's language. 0.1.1 — The package includes NOTICE with the license of the OpenIDEA plugin SDK. 0.1.0 — First release.": "0.1.2 — Китайский (упрощённый), русский и турецкий: описание, настройки, действия и меню карты следуют языку IDE. 0.1.1 — В пакет добавлен NOTICE с лицензией SDK плагинов OpenIDEA. 0.1.0 — Первый выпуск."
+  "0.1.2 — The description, settings, actions and the map's menu follow the IDE's language, in every language of OpenIDEA's interface. 0.1.1 — The package includes NOTICE with the license of the OpenIDEA plugin SDK. 0.1.0 — First release.": "0.1.2 — Описание, настройки, действия и меню карты следуют языку IDE — на всех языках интерфейса OpenIDEA. 0.1.1 — В пакет добавлен NOTICE с лицензией SDK плагинов OpenIDEA. 0.1.0 — Первый выпуск."
 }

@@ -109,5 +109,5 @@
   "In pixels; 0 draws no border.": "Piksel cinsinden; 0 kenarlık çizmez.",
   "Redraw delay after typing": "Yazdıktan sonra yeniden çizim gecikmesi",
   "Milliseconds after the last edit before the text is drawn again.": "Son düzenlemeden sonra metin yeniden çizilmeden önce geçen milisaniye.",
-  "0.1.2 — Simplified Chinese, Russian and Turkish: the description, settings, actions and the map's menu follow the IDE's language. 0.1.1 — The package includes NOTICE with the license of the OpenIDEA plugin SDK. 0.1.0 — First release.": "0.1.2 — Basitleştirilmiş Çince, Rusça ve Türkçe: açıklama, ayarlar, eylemler ve haritanın menüsü IDE'nin dilini izler. 0.1.1 — Paket, OpenIDEA eklenti SDK'sının lisansını içeren NOTICE dosyasını içerir. 0.1.0 — İlk sürüm."
+  "0.1.2 — The description, settings, actions and the map's menu follow the IDE's language, in every language of OpenIDEA's interface. 0.1.1 — The package includes NOTICE with the license of the OpenIDEA plugin SDK. 0.1.0 — First release.": "0.1.2 — Açıklama, ayarlar, eylemler ve harita menüsü IDE'nin dilini izler; OpenIDEA arayüzünün tüm dilleri desteklenir. 0.1.1 — Paket, OpenIDEA eklenti SDK'sının lisansını içeren NOTICE dosyasını içerir. 0.1.0 — İlk sürüm."
 }
