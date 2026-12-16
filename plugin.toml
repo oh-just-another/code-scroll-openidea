@@ -1,11 +1,11 @@
 id = "oh-just-another.code-scroll"
 name = "Code Scroll"
-version = "0.1.1"
+version = "0.1.2"
 description = "A fast code minimap beside the editor: syntax colours, a draggable viewport frame, problems, VCS changes, selection occurrences, and labels for TODO comments, regions, declarations and Markdown headings."
 authors = ["Oh, just another! <rustam@n69.in>"]
 homepage = "https://github.com/oh-just-another/code-scroll-openidea"
 license = "MIT"
-change-notes = "0.1.1 — The package includes NOTICE with the license of the OpenIDEA plugin SDK. 0.1.0 — First release."
+change-notes = "0.1.2 — Simplified Chinese, Russian and Turkish: the description, settings, actions and the map's menu follow the IDE's language. 0.1.1 — The package includes NOTICE with the license of the OpenIDEA plugin SDK. 0.1.0 — First release."
 categories = ["tools"]
 icon = "icon.svg"
 icon-dark = "icon_dark.svg"

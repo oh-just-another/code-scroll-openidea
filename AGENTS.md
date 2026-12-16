@@ -3,7 +3,8 @@
 Code Scroll for OpenIDEA is a code minimap plugin for [OpenIDEA](https://github.com/l0ng-ai/openidea). Rustam
 Garifulin from Oh, just another! wrote it and publishes it under the MIT licence; plugin id
 `oh-just-another.code-scroll`. User-facing documentation is in
-`README.md`. The JetBrains version lives in its own repository; this one shares its behaviour, not its code.
+`README.md`, translated in `README.zh-CN.md`, `README.tr.md`, `README.ru.md` and `README.ja.md`: a change to the README
+goes to all five. The JetBrains version lives in its own repository; this one shares its behaviour, not its code.
 
 ## How the plugin works
 
@@ -45,11 +46,13 @@ import functions an older IDE lacks.
 | `web-src/occurrences.ts` | Lines holding the selected text. |
 | `web-src/settings.ts` | Defaults and validation of the settings the code sends. |
 | `web-src/colors.ts` | CSS colours from the IDE as numbers, blending. |
+| `web-src/i18n.ts` | The page's own text (the map's menu) in the IDE's language, which the code sends with the settings. |
 | `web-src/preview.ts`, `preview-protocol.ts` | The preview overlay's page, and the message and placement it shares with the minimap. |
 | `e2e/` | End-to-end tests in OpenIDEA's workbench (see below). |
 | `tools/` | Build, check, link and benchmark scripts, the desktop test driver and its bridge client (`desktop/`), `screenshots.ts` for the README's pictures, and `fetch-sdk.sh`. |
 | `docs/` | The README's logo and screenshots, and drafts of proposals for OpenIDEA's plugin API. |
 | `settings.schema.json` | The settings page. Its keys must match `SETTINGS` in `src/lib.rs` (a test checks). |
+| `locales/*.json` | Simplified Chinese, Russian and Turkish for the manifest and the settings page, keyed by the exact English text: change them together (a test checks). The page's own text is in `web-src/i18n.ts`. |
 
 ## Platform facts that shaped the code
 

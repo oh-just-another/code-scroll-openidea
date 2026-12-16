@@ -21,7 +21,7 @@ const WIDTHS: [u32; 6] = [60, 80, 110, 140, 180, 220];
 const DEFAULT_WIDTH: u32 = 110;
 
 /// The keys of `settings.schema.json`, all handed to the page, which checks and clamps them.
-pub const SETTINGS: [&str; 44] = [
+pub const SETTINGS: [&str; 45] = [
     "enabled", "width", "scaleMode", "pixelsPerLine", "visualRows", "renderStyle", "syntaxColors", "textIntensity",
     "maxLines", "excludedExtensions", "clickTiming", "showQuickHide", "showErrors", "showWarnings", "showWeakWarnings",
     "fullLineDiagnostics", "showVcs", "showSelection", "showSelectionOccurrences", "showMarkers", "markerWords",
@@ -29,12 +29,15 @@ pub const SETTINGS: [&str; 44] = [
     "viewportColor", "viewportBorderColor", "selectionColor", "caretLineColor", "markerLabelColor",
     "declarationLabelColor", "viewportOpacity", "viewportBorderOpacity", "viewportBorderWidth", "debounceMs",
     "moveCaret", "caretAtPointerColumn", "showPreview", "previewLines", "previewWidth", "hoverDelayMs",
-    // Not a setting: the session's Show or Hide Minimap state, so the page can say so in its menu.
-    "hidden",
+    // Not settings: the session's Show or Hide Minimap state, so the page can say so in its menu, and the IDE's
+    // language, for the text the page builds itself.
+    "hidden", "locale",
 ];
 
 /// Storage key of the session toggle; it survives restarts like the IDE's own View toggles.
 const HIDDEN: &str = "hidden";
+/// The IDE's UI language, sent with the settings.
+const LOCALE: &str = "locale";
 
 /// The panel width for a `width` setting value; an unknown one gets the default.
 pub fn width_of(value: Option<&str>) -> u32 {
@@ -52,7 +55,11 @@ fn hidden() -> bool {
 pub fn settings_json() -> String {
     let mut out = String::from("{");
     for key in SETTINGS {
-        let value = if key == HIDDEN { Some(hidden().to_string()) } else { host::setting(key) };
+        let value = match key {
+            HIDDEN => Some(hidden().to_string()),
+            LOCALE => serde_json::to_string(&host::locale()).ok(),
+            _ => host::setting(key),
+        };
         let Some(value) = value else { continue };
         // A stored value is JSON already; anything that is not is dropped rather than breaking the message.
         if serde_json::from_str::<serde_json::Value>(&value).is_err() {
@@ -222,6 +229,16 @@ mod tests {
         assert_eq!(message["values"]["pixelsPerLine"], 4);
         assert_eq!(message["values"]["markerWords"], "TODO,HACK");
         assert_eq!(message["values"]["hidden"], false);
+        assert_eq!(message["values"]["locale"], "en");
+    }
+
+    #[test]
+    fn the_page_gets_the_ide_language() {
+        let host = MockHost::install();
+        host.set_locale("zh-CN");
+        CodeScroll.handle("map", ViewEvent::Message("{\"type\":\"hello\"}".into()), &host.invocation()).unwrap();
+        let message: serde_json::Value = serde_json::from_str(&host.view_messages()[0].1).unwrap();
+        assert_eq!(message["values"]["locale"], "zh-CN");
     }
 
     #[test]
@@ -289,7 +306,7 @@ mod tests {
     fn schema_and_settings_list_agree() {
         let schema: serde_json::Value = serde_json::from_str(include_str!("../settings.schema.json")).unwrap();
         let keys: Vec<&str> = schema["properties"].as_object().unwrap().keys().map(String::as_str).collect();
-        let mut listed: Vec<&str> = SETTINGS.iter().copied().filter(|k| *k != HIDDEN).collect();
+        let mut listed: Vec<&str> = SETTINGS.iter().copied().filter(|k| *k != HIDDEN && *k != LOCALE).collect();
         let mut sorted = keys.clone();
         sorted.sort_unstable();
         listed.sort_unstable();

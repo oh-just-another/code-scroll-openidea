@@ -12,6 +12,8 @@ export interface Settings {
   enabled: boolean;
   /** The session's Show or Hide Minimap state. */
   hidden: boolean;
+  /** The IDE's UI language as a BCP 47 tag, for the text the page builds itself. */
+  locale: string;
   scaleMode: ScaleMode;
   pixelsPerLine: number;
   visualRows: boolean;
@@ -62,6 +64,7 @@ export interface Settings {
 export const DEFAULTS: Readonly<Settings> = Object.freeze({
   enabled: true,
   hidden: false,
+  locale: "en",
   scaleMode: "proportional",
   pixelsPerLine: 3,
   visualRows: true,
@@ -130,6 +133,7 @@ export function validate(raw: Record<string, unknown> | null | undefined): Setti
   return {
     enabled: bool(r.enabled, d.enabled),
     hidden: bool(r.hidden, d.hidden),
+    locale: typeof r.locale === "string" && /^[A-Za-z0-9-]{1,35}$/.test(r.locale) ? r.locale : d.locale,
     scaleMode: oneOf(r.scaleMode, ["proportional", "fit", "fill"], d.scaleMode),
     pixelsPerLine: int(r.pixelsPerLine, 1, 8, d.pixelsPerLine),
     visualRows: bool(r.visualRows, d.visualRows),

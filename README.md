@@ -10,6 +10,10 @@
 <p><b>Oh, just another code minimap for OpenIDEA.</b></p>
 
 <p>
+  English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a>
+</p>
+
+<p>
   <a href="https://github.com/oh-just-another/code-scroll-openidea/releases/latest"><img src="https://img.shields.io/github/v/release/oh-just-another/code-scroll-openidea?label=version" alt="Version"></a>
   <a href="https://github.com/oh-just-another/code-scroll-openidea/actions/workflows/verify.yml"><img src="https://github.com/oh-just-another/code-scroll-openidea/actions/workflows/verify.yml/badge.svg" alt="Verify Plugin"></a>
   <img src="https://img.shields.io/badge/OpenIDEA-0.1.58%2B-4E8CFF" alt="OpenIDEA 0.1.58+">
@@ -79,7 +83,8 @@ editor, so the frame covers exactly what you see. In Markdown files the map labe
 ## Settings
 
 All settings are in **Settings › Plugins › Code Scroll**. Every option has a short explanation under it, the settings
-search finds them by name, and changes apply at once.
+search finds them by name, and changes apply at once. When the IDE's language is Simplified Chinese, Russian or
+Turkish, the settings, actions and the map's menu are in that language too.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -181,4 +186,4 @@ Code Scroll is released under the [MIT License](LICENSE). The plugin links the O
 the Apache License 2.0; [NOTICE](NOTICE) lists the third-party code in the package and their licenses.
 
 Bug reports go to [GitHub issues](https://github.com/oh-just-another/code-scroll-openidea/issues) or
-[rustam@n69.in](mailto:rustam@n69.in), which is to say, straight to the entire staff.
+[rustam@n69.in](mailto:rustam@n69.in).

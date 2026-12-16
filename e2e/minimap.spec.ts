@@ -210,6 +210,15 @@ test.describe("navigation", () => {
     // The messages reach the plugin's code asynchronously.
     await expect.poll(async () => (await ide.sent()).map((s) => s.message.type)).toEqual(expect.arrayContaining(["settings", "toggle"]));
   });
+
+  test("the menu speaks the IDE's language", async ({ ide }) => {
+    await ide.install({ locale: "zh-CN" });
+    const frame = await ide.open(PATH, source(100));
+    const box = await panel(ide);
+    await ide.page.mouse.click(box.x + 40, box.y + 200, { button: "right" });
+    await expect(frame.getByRole("menuitem", { name: "隐藏缩略图" })).toBeVisible();
+    await expect(frame.getByRole("menuitem", { name: "设置…" })).toBeVisible();
+  });
 });
 
 test.describe("preview", () => {

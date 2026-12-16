@@ -13,6 +13,7 @@ import { host, type Change, type EditorTarget, type EditorViewport, type Fold, t
 import { luminance, parseColor, rgba, setColorFallback } from "./colors";
 import { MapGeometry } from "./geometry";
 import { HighlightCache, MAX_LINES_PER_CALL } from "./highlights";
+import { pageText } from "./i18n";
 import { LineIndex, lineEdit } from "./lines";
 import { extensionOf, hashComments, isMarkdown, scan } from "./markers";
 import { occurrenceLines, selectedText } from "./occurrences";
@@ -804,6 +805,7 @@ function attach(): void {
 function applySettings(next: Settings): void {
   const before = settings;
   settings = next;
+  if (before.locale !== next.locale) translatePage();
   palette = makePalette();
   if (before.visualRows !== next.visualRows) {
     rebuildRows();
@@ -1057,6 +1059,17 @@ canvas.addEventListener(
 
 // ---------------------------------------------------------------------------------------------------------------
 // The context menu
+
+/** Puts the page's own text in the IDE's language. */
+function translatePage(): void {
+  const text = pageText(settings.locale);
+  document.documentElement.lang = settings.locale;
+  canvas.setAttribute("aria-label", text.map);
+  for (const button of menu.querySelectorAll<HTMLButtonElement>("button[data-action]")) {
+    const label = button.dataset.action === "toggle" ? text.hide : button.dataset.action === "settings" ? text.settings : null;
+    if (label) button.textContent = label;
+  }
+}
 
 function hideMenu(): void {
   menu.hidden = true;
